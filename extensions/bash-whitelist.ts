@@ -2,7 +2,8 @@
 //
 // Gates every bash tool call. A command runs unprompted only if it exactly matches
 // an entry in <agent dir>/bash-whitelist.json (~/.pi/agent by default), a JSON array of strings.
-// Otherwise the user picks: allow once, always allow (saved to the whitelist), or deny.
+// Otherwise the user picks: allow once, always allow (saved to the whitelist), or deny
+// with an optional note to the agent, sent as the block reason.
 // Without a UI, unlisted commands are blocked.
 import { getAgentDir, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,6 +27,9 @@ export default function (pi: ExtensionAPI) {
 
     const choice = await ctx.ui.select(`Run bash command?\n\n  ${command}`, [ONCE, ALWAYS, "Deny"]);
     if (choice === ALWAYS) writeFileSync(PATH, JSON.stringify([...list, command], null, 2) + "\n");
-    else if (choice !== ONCE) return { block: true, reason: "Blocked by user" };
+    else if (choice !== ONCE) {
+      const note = (await ctx.ui.input("Tell the agent why, or what to do instead (optional)"))?.trim();
+      return { block: true, reason: note ? `Blocked by user: ${note}` : "Blocked by user" };
+    }
   });
 }

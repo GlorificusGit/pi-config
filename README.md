@@ -3,6 +3,7 @@
 Personal Pi extensions.
 
 ## extensions
+- `extensions/bash-whitelist.ts`: prompt before bash commands not exactly in `~/.pi/agent/bash-whitelist.json`; allow once or save to whitelist
 - `extensions/claude-plugin-eval/`: mimic Claude skill evals against pi, as `/claude-plugin-eval` or `bun extensions/claude-plugin-eval/runner.ts`
 - `extensions/simple-pi-tools/`: one-request HTTPS tools from its `builtin-tools.json`, plus `~/.pi/agent/tools.json` (same name overrides). Inactive until opted in via `defaultTools`, e.g. `["+deepseek_search"]`
 - `extensions/tools.ts`: `/tools` lists active and inactive tools by source
